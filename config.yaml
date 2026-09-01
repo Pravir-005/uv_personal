@@ -1,0 +1,17 @@
+stt:
+  model_path: "/home/pravir/whisper.cpp/models/ggml-base.en.bin"
+  language: "en"
+  whisper_cli: "whisper-cli"
+
+tts:
+  model_path: "/home/pravir/.local/share/piper-voices/en_US-lessac-medium.onnx"
+  piper_cli: "piper"
+
+audio:
+  sample_rate: 16000
+  channels: 1
+  record_seconds: 5
+
+llm:
+  model: "qwen2.5:7b"
+  base_url: "http://localhost:11434"

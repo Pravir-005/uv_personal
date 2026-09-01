@@ -1,0 +1,9 @@
+pyaudio
+sounddevice
+numpy
+langgraph
+langchain
+langchain-ollama
+pyyaml
+pydantic
+ddgs
