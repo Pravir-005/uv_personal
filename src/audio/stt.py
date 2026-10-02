@@ -8,9 +8,16 @@ import numpy as np
 def _get_default_input_device() -> int | None:
     """Get default input device index, handling tuple return from sounddevice."""
     default_device = sd.default.device
-    if isinstance(default_device, (list, tuple)):
-        return default_device[0] if default_device[0] >= 0 else None
-    return default_device if default_device >= 0 else None
+    # Handle _InputOutputPair (named tuple with [input, output] indices)
+    if hasattr(default_device, '__getitem__'):
+        try:
+            return default_device[0] if default_device[0] >= 0 else None
+        except (TypeError, IndexError):
+            pass
+    # Handle int
+    if isinstance(default_device, int):
+        return default_device if default_device >= 0 else None
+    return None
 
 
 def _resample_audio(audio: np.ndarray, orig_sr: int, target_sr: int) -> np.ndarray:

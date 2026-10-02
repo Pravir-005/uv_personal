@@ -5,16 +5,20 @@ from src.tools.registry import register_tool
 
 @register_tool("open_app", risk="safe")
 def open_app(app_name: str) -> str:
-    result = subprocess.run(
-        ["hyprctl", "dispatch", f'hl.dsp.exec_cmd("{app_name}")'],
-        capture_output=True, text=True
-    )
-    # hyprctl's Lua dispatcher prints "error: ..." to stdout, not stderr
-    output = (result.stdout or "").strip()
-    if result.returncode != 0 or output.startswith("error"):
-        detail = output or result.stderr.strip() or "unknown error"
-        return f"Failed to open {app_name}: {detail}"
-    return f"Opened {app_name}"
+    """Launch an application on Hyprland."""
+    try:
+        # Use subprocess.Popen with start_new_session to detach from parent
+        subprocess.Popen(
+            [app_name],
+            start_new_session=True,
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
+        )
+        return f"Opened {app_name}"
+    except FileNotFoundError:
+        return f"Application not found: {app_name}"
+    except Exception as e:
+        return f"Failed to open {app_name}: {e}"
 
 
 @register_tool("list_processes", risk="safe")
